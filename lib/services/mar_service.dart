@@ -1,5 +1,4 @@
 class MarService {
-  // ANALYZE MAR
   // hitung akurasi pesan hasil ekstraksi
   Map<String, dynamic> analyzeMAR({
     required String originalMessage,

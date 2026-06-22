@@ -1,4 +1,3 @@
-// library untuk file, perhitungan log, dan pemrosesan gambar
 import 'dart:io';
 import 'dart:math';
 
@@ -67,7 +66,6 @@ class AnalysisService {
         final stegoPixel =
             stego.getPixel(x, y);
 
-        // RGB DIFFERENCE
         // hitung selisih nilai warna R, G, dan B
         final rDiff =
             originalPixel.r -
@@ -118,7 +116,6 @@ class AnalysisService {
         stegoImage.lengthSync() /
         (1024 * 1024);
 
-    // RETURN RESULT
     // kirim hasil analisis ke pemanggil fungsi
     return {
       "mse":

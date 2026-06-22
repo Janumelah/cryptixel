@@ -5,17 +5,16 @@ import 'package:cryptography/cryptography.dart';
 
 class CryptoTestService {
 
-  // ChaCha20-Poly1305 lib
+  // ChaCha20-Poly1305
   final algorithm = Chacha20.poly1305Aead();
 
-  // enkripsi pesan dengan nonce dari luar
+  // enkripsi pesan dengan nonce
   Future<Map<String, Uint8List>> encryptWithNonce({
     required String message,
     required String key,
     required Uint8List nonce,
   }) async {
     // VALIDASI NONCE
-    // nonce ChaCha20-Poly1305 harus 12 byte
     if (nonce.length != 12) {
       throw Exception('Nonce harus 12 byte');
     }
@@ -42,8 +41,7 @@ class CryptoTestService {
       nonce: nonce,
     );
 
-    // RETURN RESULT
-    // kirim hasil enkripsi untuk dibandingkan
+    // kembalikan hasil enkripsi
     return {
       'cipherText': Uint8List.fromList(secretBox.cipherText),
       'nonce': Uint8List.fromList(secretBox.nonce),
@@ -51,7 +49,7 @@ class CryptoTestService {
     };
   }
 
-  // DECRYPT WITH INPUT
+  // DECRYPT
   // dekripsi data dari ciphertext, nonce, dan MAC
   Future<String> decryptWithInput({
     required Uint8List cipherText,
@@ -60,13 +58,11 @@ class CryptoTestService {
     required String key,
   }) async {
     // VALIDASI NONCE
-    // nonce harus 12 byte
     if (nonce.length != 12) {
       throw Exception('Nonce harus 12 byte');
     }
 
     // VALIDASI MAC
-    // tag Poly1305 harus 16 byte
     if (mac.length != 16) {
       throw Exception('MAC harus 16 byte');
     }

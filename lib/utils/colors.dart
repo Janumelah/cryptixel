@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-// APP COLORS
 // warna utama aplikasi
 class AppColors {
   // warna latar belakang

@@ -21,7 +21,6 @@ class DecodeMessageScreen extends StatefulWidget {
 }
 
 class _DecodeScreenState extends State<DecodeMessageScreen> {
-  // KEY CONTROLLER
   // ambil input key dari user
   final TextEditingController keyController =
       TextEditingController();
@@ -252,7 +251,7 @@ class _DecodeScreenState extends State<DecodeMessageScreen> {
 
     if (image != null) {
       // COPY PICKED IMAGE
-      // salin gambar ke temporary agar path lebih stabil
+      // salin gambar ke temporary supaya path lebih stabil
       final bytes =
           await image.readAsBytes();
 
@@ -379,12 +378,10 @@ class _DecodeScreenState extends State<DecodeMessageScreen> {
       lsbExtractionMs =
           stegoService.lastExtractLsbExtractionTime.round();
 
-      // PAYLOAD PARSING START
       // mulai hitung waktu parsing payload
       final parsingStart =
           DateTime.now();
 
-      // MINIMUM PAYLOAD
       // payload minimal berisi length, nonce, dan MAC
       if (extractedData.length < 32) {
         throw Exception(
@@ -448,7 +445,6 @@ class _DecodeScreenState extends State<DecodeMessageScreen> {
         "${payloadParsingMs.toStringAsFixed(2)} ms",
       );
 
-      // PRINT EXTRACT DATA
       // tampilkan hasil parsing payload
       print("========== EXTRACT ==========");
 
@@ -590,7 +586,6 @@ class _DecodeScreenState extends State<DecodeMessageScreen> {
 
       keyController.clear();
     } catch (e) {
-      // CEK FAILURE
       // cek apakah gagal karena struktur payload
       final isPayloadStructureFailure =
           _isPayloadStructureFailure(
@@ -651,7 +646,6 @@ class _DecodeScreenState extends State<DecodeMessageScreen> {
         exceptionString: e.toString(),
       );
 
-      // CEK LOCK AFTER FAILURE
       // cek apakah gagal ini membuat dekripsi terkunci
       final lockedAfterFailure =
           await _attemptService.isLocked();
@@ -703,7 +697,6 @@ class _DecodeScreenState extends State<DecodeMessageScreen> {
         );
       }
     } finally {
-      // STOP LOADING
       // hentikan indikator loading
       if (mounted) {
         setState(() {
@@ -713,7 +706,6 @@ class _DecodeScreenState extends State<DecodeMessageScreen> {
     }
   }
 
-  // MEDIAN INT
   // hitung median data integer
   double _medianInt(
     List<int> values,
@@ -734,7 +726,6 @@ class _DecodeScreenState extends State<DecodeMessageScreen> {
     }
   }
 
-  // MEDIAN DOUBLE
   // hitung median data desimal
   double _medianDouble(
     List<double> values,
@@ -757,7 +748,6 @@ class _DecodeScreenState extends State<DecodeMessageScreen> {
 
   @override
   void dispose() {
-    // DISPOSE CONTROLLER
     // hapus controller agar tidak memory leak
     keyController.dispose();
 

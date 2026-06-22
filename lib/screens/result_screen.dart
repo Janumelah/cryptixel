@@ -28,7 +28,6 @@ class ResultScreen extends StatelessWidget {
         albumName: "Cryptixel",
       );
 
-      // SAVE SUCCESS
       // tampilkan pesan jika berhasil
       if (result == true) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -40,7 +39,6 @@ class ResultScreen extends StatelessWidget {
         );
       }
 
-      // SAVE FAILED
       // tampilkan pesan jika gagal
       else {
         ScaffoldMessenger.of(context).showSnackBar(

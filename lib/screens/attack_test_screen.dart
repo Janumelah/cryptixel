@@ -17,14 +17,13 @@ class _AttackTestScreenState extends State<AttackTestScreen> {
   // service untuk membuat file hasil serangan
   final PayloadAttackService _attackService = PayloadAttackService();
 
-  // menyimpan gambar stego yang dipilih
+  // simpan gambar stego yang dipilih
   File? _selectedImage;
 
-  // LOADING STATE
   // penanda proses attack sedang berjalan
   bool _isLoading = false;
 
-  // menampilkan hasil proses attack di UI
+  // tampilkan hasil proses attack di UI
   String _status = "Belum ada proses";
 
   // pilih gambar stego dari galeri
@@ -185,7 +184,6 @@ class _AttackTestScreenState extends State<AttackTestScreen> {
       return;
     }
 
-    // START LOADING
     // tampilkan status proses attack
     setState(() {
       _isLoading = true;
@@ -443,7 +441,6 @@ class _AttackTestScreenState extends State<AttackTestScreen> {
         );
       }
 
-      // PRINT PAYLOAD ATTACK LOG
       // tampilkan ringkasan attack payload
       _printIdealAttackGenerationLog(
         result: result,
@@ -465,7 +462,6 @@ class _AttackTestScreenState extends State<AttackTestScreen> {
         );
       }
     } catch (e) {
-      // PRINT ERROR LOG
       // tampilkan log jika attack gagal
       print("");
       print("===== ATTACK FAILED =====");
@@ -487,7 +483,6 @@ class _AttackTestScreenState extends State<AttackTestScreen> {
         );
       }
     } finally {
-      // STOP LOADING
       // hentikan indikator loading
       setState(() {
         _isLoading = false;
@@ -510,7 +505,7 @@ class _AttackTestScreenState extends State<AttackTestScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // tampilkan preview stego image
+            // preview stego image
             Container(
               height: 220,
               decoration: BoxDecoration(

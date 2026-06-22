@@ -1,12 +1,10 @@
-// IMPORT PACKAGE
-// library bawaan dart dan service pengujian
 import 'dart:convert';
 import 'dart:math';
 import 'dart:typed_data';
 import 'package:cryptixel/services/crypto_test_service.dart';
 import 'package:cryptixel/services/manual_chacha20_poly1305_service.dart';
 
-// KONSTANTA PENGUJIAN
+// KONSTANTA
 // nilai default untuk proses encode
 const String defaultMessage = 'This is the word of a butterfly';
 const String defaultKey = 'Testing';
@@ -53,7 +51,7 @@ void main(List<String> args) async {
 
 // MODE ENCODE
 // plaintext dan key diambil dari konstanta kode
-// output utama: payload hex untuk mode decode
+// output: payload hex untuk mode decode
 Future<void> _runEncode() async {
   _printHeader(
     title: 'MODE ENCODE',

@@ -5,7 +5,7 @@ import 'package:cryptography/cryptography.dart';
 
 class CryptoService {
 
-  // ChaCha20-Poly1305 lib
+  // ChaCha20-Poly1305
   final algorithm = Chacha20.poly1305Aead();
 
   // enkripsi pesan menjadi ciphertext, nonce, dan MAC
@@ -28,7 +28,6 @@ class CryptoService {
     final totalStart =
         DateTime.now();
 
-    // KEY BYTES
     // ubah key string menjadi 32 byte
     final keyBytes = utf8.encode(
       key.padRight(32).substring(0, 32),
@@ -57,7 +56,7 @@ class CryptoService {
       "(${nonce.length} bytes)",
     );
 
-    // proses enkripsi ChaCha20-Poly1305
+    // enkripsi ChaCha20-Poly1305
     final encryptStart =
         DateTime.now();
 
@@ -162,7 +161,6 @@ class CryptoService {
       "${cipherText.take(16).toList()}",
     );
 
-    // KEY BYTES
     // ubah key string menjadi 32 byte
     final keyBytes = utf8.encode(
       key.padRight(32).substring(0, 32),

@@ -10,12 +10,10 @@ class PayloadCapacityService {
   static const int nonceSize = 12;
   static const int tagSize = 16;
 
-  // CRYPTO OVERHEAD
   // total tambahan dari length, nonce, dan tag
   static const int cryptoOverheadBytes =
       lengthSize + nonceSize + tagSize;
 
-  // ANALYZE CAPACITY
   // hitung kapasitas gambar untuk menampung pesan
   Future<Map<String, dynamic>> analyzeCapacity({
     required File imageFile,
@@ -32,44 +30,36 @@ class PayloadCapacityService {
       throw Exception("Gambar tidak valid");
     }
 
-    // MESSAGE LENGTH
     // hitung panjang pesan dalam byte
     final messageLengthBytes =
         message == null
             ? messageLength
             : utf8.encode(message).length;
 
-    // IMAGE PIXELS
     // hitung total pixel gambar
     final totalPixels =
         image.width * image.height;
 
-    // CAPACITY BITS
     // kapasitas LSB dari channel RGB
     final capacityBits =
         totalPixels * 3;
 
-    // CAPACITY BYTES
     // ubah kapasitas bit menjadi byte
     final capacityBytes =
         capacityBits ~/ 8;
 
-    // MAX PLAINTEXT
     // kapasitas maksimal pesan asli
     final maxPlaintextBytes =
         capacityBytes - cryptoOverheadBytes;
 
-    // USED PAYLOAD
     // total payload yang akan disisipkan
     final usedPayloadBytes =
         cryptoOverheadBytes + messageLengthBytes;
 
-    // USED BITS
     // total payload dalam bentuk bit
     final usedBits =
         usedPayloadBytes * 8;
 
-    // USAGE PERCENTAGE
     // persentase kapasitas yang digunakan
     final usagePercent =
         capacityBits == 0
@@ -81,7 +71,6 @@ class PayloadCapacityService {
     final isEnough =
         messageLengthBytes <= maxPlaintextBytes;
 
-    // PRINT CAPACITY LOG
     // tampilkan hasil analisis kapasitas
     print("");
     print("========== PAYLOAD CAPACITY ANALYSIS ==========");

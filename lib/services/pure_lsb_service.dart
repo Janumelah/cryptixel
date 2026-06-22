@@ -5,7 +5,6 @@ import 'package:image/image.dart' as img;
 import 'package:path_provider/path_provider.dart';
 
 class PureLsbService {
-  // LENGTH SIZE
   // ukuran header panjang pesan
   static const int lengthSize = 4;
 
@@ -49,12 +48,10 @@ class PureLsbService {
       throw Exception("Gambar tidak valid");
     }
 
-    // MESSAGE TO BYTE
     // ubah pesan teks menjadi byte
     final messageBytes =
         Uint8List.fromList(message.codeUnits);
 
-    // LENGTH HEADER
     // simpan panjang pesan dalam 4 byte
     final lengthBytes = ByteData(4)
       ..setUint32(
@@ -192,7 +189,6 @@ class PureLsbService {
     encodeSaveStegoTimes.add(saveStegoTime);
     encodeTotalEmbedTimes.add(totalEmbedTime);
 
-    // PRINT ENCODE LOG
     // tampilkan hasil benchmark encode
     print("");
     print("========== PURE LSB ENCODE BENCHMARK ==========");
@@ -206,7 +202,6 @@ class PureLsbService {
     print("Status                : SUCCESS");
     print("===============================================");
 
-    // MEDIAN ENCODE
     // tampilkan median setiap 5 kali encode
     if (encodeTotalEmbedTimes.length % 5 == 0) {
       print("");
@@ -262,7 +257,7 @@ class PureLsbService {
       }
     }
 
-    // PAYLOAD VALIDATION
+    // VALIDASI PAYLOAD
     // cek minimal data panjang pesan
     if (allBits.length < 32) {
       throw Exception("Payload tidak valid");
@@ -284,7 +279,6 @@ class PureLsbService {
 
     final messageBitLength = messageLength * 8;
 
-    // MESSAGE LENGTH CHECK
     // cek apakah panjang pesan masih valid
     if (32 + messageBitLength > allBits.length) {
       throw Exception(
@@ -312,7 +306,6 @@ class PureLsbService {
             .inMicroseconds /
         1000;
 
-    // BYTE TO MESSAGE
     // ubah byte menjadi teks
     final message =
         String.fromCharCodes(messageBytes);
@@ -330,7 +323,6 @@ class PureLsbService {
     decodeExtractionTimes.add(lsbExtractionTime);
     decodeTotalExtractTimes.add(totalExtractTime);
 
-    // PRINT DECODE LOG
     // tampilkan hasil benchmark decode
     print("");
     print("========== PURE LSB DECODE BENCHMARK ==========");
@@ -342,7 +334,6 @@ class PureLsbService {
     print("Status                : SUCCESS");
     print("===============================================");
 
-    // MEDIAN DECODE
     // tampilkan median setiap 5 kali decode
     if (decodeTotalExtractTimes.length % 5 == 0) {
       print("");
@@ -359,7 +350,6 @@ class PureLsbService {
     return message;
   }
 
-  // MEDIAN INT
   // hitung nilai median untuk data integer
   double _medianInt(
     List<int> values,
@@ -380,7 +370,6 @@ class PureLsbService {
     }
   }
 
-  // MEDIAN DOUBLE
   // hitung nilai median untuk data desimal
   double _medianDouble(
     List<double> values,
@@ -401,7 +390,6 @@ class PureLsbService {
     }
   }
 
-  // GET BIT
   // ambil bit tertentu dari payload
   int _getBit(
     Uint8List data,
@@ -414,7 +402,6 @@ class PureLsbService {
     return (data[byteIndex] >> bitOffset) & 1;
   }
 
-  // SET LSB
   // ubah bit terakhir nilai RGB
   int _setLsb(
     int value,

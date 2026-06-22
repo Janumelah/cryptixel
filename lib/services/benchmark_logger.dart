@@ -17,7 +17,7 @@ class BenchmarkLogger {
 
     final start = _startTimes[key];
 
-    // TIMER VALIDATION
+    // VALIDASI TIMER
     // pastikan timer sudah dimulai
     if (start == null) {
       throw Exception(
@@ -32,7 +32,6 @@ class BenchmarkLogger {
             .difference(start)
             .inMicroseconds;
 
-    // CONVERT TO MS
     // ubah microseconds menjadi milliseconds
     final duration =
         microseconds / 1000;
@@ -44,7 +43,6 @@ class BenchmarkLogger {
     return duration;
   }
 
-  // PRINT LOG
   // log manual jika dibutuhkan
   static void log(
     String label,

@@ -181,7 +181,7 @@ class ManualChaCha20Poly1305Service {
     state[14] = _load32(nonce, 4);
     state[15] = _load32(nonce, 8);
 
-    // operation regs: salinan state untuk diproses
+    // operation regs salinan state untuk diproses
     final workingState = List<int>.from(state);
 
     // 20 rounds = 10 double rounds
@@ -199,13 +199,13 @@ class ManualChaCha20Poly1305Service {
       _quarterRound(workingState, 3, 4, 9, 14);
     }
 
-    // matrix adder: operation regs + initial regs
+    // matrix adder operation regs + initial regs
     for (int i = 0; i < 16; i++) {
       workingState[i] =
           (workingState[i] + state[i]) & 0xffffffff;
     }
 
-    // serializer: 16 word 32-bit menjadi 64 byte
+    // serializer 16 word 32-bit menjadi 64 byte
     final output = Uint8List(64);
 
     for (int i = 0; i < 16; i++) {
@@ -316,13 +316,13 @@ class ManualChaCha20Poly1305Service {
     final r = _littleEndianToBigInt(rBytes);
     final s = _littleEndianToBigInt(sBytes);
 
-    // modulus Poly1305: 2^130 - 5
+    // modulus Poly1305 2^130 - 5
     final p = (BigInt.one << 130) - BigInt.from(5);
 
     // accumulator awal
     BigInt acc = BigInt.zero;
 
-    // PBlock: proses pesan per 16 byte
+    // PBlock proses pesan per 16 byte
     for (int offset = 0; offset < message.length; offset += 16) {
       final remaining = message.length - offset;
       final blockSize = remaining > 16 ? 16 : remaining;
@@ -338,12 +338,12 @@ class ManualChaCha20Poly1305Service {
 
       final n = _littleEndianToBigInt(block);
 
-      // MulAcc:
+      // MulAcc
       // acc = (acc + n) * r mod p
       acc = ((acc + n) * r) % p;
     }
 
-    // Final block:
+    // Final block
     // tag = acc + s mod 2^128
     final tagNumber =
         (acc + s) % (BigInt.one << 128);

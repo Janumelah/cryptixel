@@ -34,52 +34,48 @@ class _AnalysisScreenState
   final marService =
       MarService();
 
-  // PURE MESSAGE CONTROLLER
   // input pesan untuk pengujian Pure LSB
   final TextEditingController
       pureMessageController =
       TextEditingController();
 
-  // CAPACITY MESSAGE CONTROLLER
   // input pesan untuk analisis kapasitas
   final TextEditingController
       capacityMessageController =
       TextEditingController();
 
-  // ORIGINAL MESSAGE CONTROLLER
   // input pesan asli untuk MAR
   final TextEditingController
       originalMessageController =
       TextEditingController();
 
-  // RECOVERED MESSAGE CONTROLLER
   // input pesan hasil ekstraksi untuk MAR
   final TextEditingController
       recoveredMessageController =
       TextEditingController();
 
-  // menyimpan gambar asli
+  // simpan gambar asli
   File? originalImage;
 
-  // menyimpan gambar stego
+  // simpan gambar stego
   File? stegoImage;
 
-  // menyimpan hasil gambar Pure LSB
+  // simpan hasil gambar Pure LSB
   File? pureLsbOutputImage;
 
-  // menyimpan hasil MSE dan PSNR
+  // simpan hasil MSE dan PSNR
   Map<String, dynamic>? result;
 
-  // menyimpan hasil kapasitas payload
+  // simpan hasil kapasitas payload
   Map<String, dynamic>? capacityResult;
 
-  // menyimpan hasil MAR
+  // simpan hasil MAR
   Map<String, dynamic>? marResult;
 
-  // menyimpan pesan hasil decode Pure LSB
+  // simpan pesan hasil decode Pure LSB
   String pureLsbDecodedMessage = "";
 
-  // menyimpan hasil benchmark terakhir
+  // simpan hasil benchmark terakhir
   String benchmarkResult = "";
 
   // LOADING STATE
@@ -402,6 +398,7 @@ class _AnalysisScreenState
     }
   }
 
+  // PAYLOAD CAPACITY
   // hitung kapasitas payload pada gambar
   Future<void> analyzePayloadCapacity() async {
     if (originalImage == null) {
@@ -468,6 +465,7 @@ class _AnalysisScreenState
     }
   }
 
+  // MAR
   // hitung Message Accuracy Rate
   void analyzeMAR() {
     final original =
@@ -596,7 +594,6 @@ class _AnalysisScreenState
 
   @override
   void dispose() {
-    // DISPOSE CONTROLLERS
     // hapus controller agar tidak memory leak
     pureMessageController.dispose();
     capacityMessageController.dispose();
@@ -938,7 +935,7 @@ class _AnalysisScreenState
               const SizedBox(height: 20),
 
               // MAR RESULT UI
-              // tampilkan hasil MAR tanpa edit distance
+              // tampilkan hasil MAR
               if (marResult != null)
                 Column(
                   children: [

@@ -1,8 +1,5 @@
-// lib Flutter untuk membuat tampilan UI
 import 'package:flutter/material.dart';
 
-// IMPORT COLORS
-// ambil warna custom dari file colors.dart
 import '../utils/colors.dart';
 
 // widget tombol yang bisa dipakai ulang di banyak halaman
@@ -31,7 +28,6 @@ class CustomButton extends StatelessWidget {
       width: 220,
       height: 55,
 
-      // ELEVATED BUTTON
       // tombol utama dengan efek material design
       child: ElevatedButton(
         // BUTTON STYLE
@@ -39,7 +35,6 @@ class CustomButton extends StatelessWidget {
         style: ElevatedButton.styleFrom(
           backgroundColor: AppColors.primary,
 
-          // BORDER RADIUS
           // buat sudut tombol menjadi melengkung
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),

@@ -198,7 +198,7 @@ class PayloadAttackService {
   }
 
   // APPLY PAYLOAD ATTACK
-  // template utama untuk serangan bit-flip payload
+  // serangan bit-flip payload
   Future<File> _applyAttack(
     File stegoImage,
     String fileName,
@@ -745,7 +745,6 @@ class PayloadAttackService {
     return outputFile;
   }
 
-  // PREPARE ATTACK DIRECTORY
   // folder penyimpanan hasil attack
   Future<Directory> _prepareAttackDirectory() async {
     final directory = Directory(

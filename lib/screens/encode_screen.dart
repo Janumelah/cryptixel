@@ -23,12 +23,10 @@ class EncodeScreen extends StatefulWidget {
 }
 
 class _EncodeScreenState extends State<EncodeScreen> {
-  // TEXT CONTROLLER
   // ambil input pesan dari user
   final TextEditingController messageController =
       TextEditingController();
 
-  // KEY CONTROLLER
   // ambil input key dari user
   final TextEditingController keyController =
       TextEditingController();
@@ -95,7 +93,6 @@ class _EncodeScreenState extends State<EncodeScreen> {
 
   // enkripsi pesan dan sisipkan ke gambar
   Future<void> encryptMessage() async {
-    // GET INPUT
     // ambil pesan dan key dari text field
     final message =
         messageController.text.trim();
@@ -196,8 +193,8 @@ class _EncodeScreenState extends State<EncodeScreen> {
       final cipherLength =
           cipherText.length;
 
-      // BIG ENDIAN LENGTH
-      // simpan panjang ciphertext ke 4 byte
+      // simpan panjang ciphertext ke dalam 4 byte format big endian
+      // byte paling besar disimpan di index 0
       lengthBytes[0] =
           (cipherLength >> 24) & 0xFF;
 

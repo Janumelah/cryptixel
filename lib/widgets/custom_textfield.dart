@@ -1,20 +1,17 @@
-// lib Flutter untuk membuat komponen tampilan UI
 import 'package:flutter/material.dart';
 
-// IMPORT COLORS
-// mengambil warna custom dari file colors.dart
 import '../utils/colors.dart';
 
 // input field yang bisa dipakai ulang di banyak halaman
 class CustomTextField extends StatelessWidget {
-  // CONTROLLER
-  // untuk mengambil/mengatur isi input
+
+  // ambil/atur isi input
   final TextEditingController controller;
 
   // teks petunjuk yang muncul saat input kosong
   final String hint;
 
-  // untuk menyembunyikan teks, misal input key/password
+  // sembunyikan teks, input key/password
   final bool obscure;
 
   // CONSTRUCTOR
@@ -40,11 +37,10 @@ class CustomTextField extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
       ),
 
-      // TEXT FIELD
-      // komponen input teks dari Flutter
+      // komponen input teks Flutter
       child: TextField(
         // INPUT CONTROLLER
-        // menghubungkan TextField dengan controller
+        // hubungkan TextField dengan controller
         controller: controller,
 
         // jika true, teks input disembunyikan
@@ -56,7 +52,7 @@ class CustomTextField extends StatelessWidget {
           hintText: hint,
 
           // INPUT PADDING
-          // untuk jarak kiri dan kanan pada teks input
+          // jarak kiri dan kanan pada teks input
           contentPadding: const EdgeInsets.symmetric(
             horizontal: 20,
           ),

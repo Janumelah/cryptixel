@@ -23,20 +23,17 @@ class StegoService {
   final List<double> extractLsbExtractionTimes = [];
   final List<double> extractTotalTimes = [];
 
-  // LAST EMBED TIME
   // simpan waktu embed terakhir untuk UI
   double lastEmbedLoadCoverTime = 0;
   double lastEmbedLsbEmbeddingTime = 0;
   double lastEmbedSaveStegoTime = 0;
   double lastEmbedTotalTime = 0;
 
-  // LAST EXTRACT TIME
   // simpan waktu extract terakhir untuk UI
   double lastExtractLoadStegoTime = 0;
   double lastExtractLsbExtractionTime = 0;
   double lastExtractTotalTime = 0;
 
-  // EMBED DATA
   // menyisipkan payload ke dalam gambar
   Future<File> embedData({
     required File imageFile,
@@ -75,7 +72,6 @@ class StegoService {
       }
     }
 
-    // CHECK CAPACITY
     // cek kapasitas RGB gambar
     final maxCapacity =
         image.width *
@@ -89,7 +85,6 @@ class StegoService {
       );
     }
 
-    // LSB EMBEDDING PROCESS
     // menyisipkan bit ke LSB channel RGB
     BenchmarkLogger.start("lsb_embedding");
 
@@ -164,7 +159,6 @@ class StegoService {
     final embeddingTime =
         BenchmarkLogger.end("lsb_embedding");
 
-    // SAVE STEGO IMAGE
     // simpan gambar hasil steganografi
     BenchmarkLogger.start("save_stego");
 
@@ -191,19 +185,16 @@ class StegoService {
     final saveTime =
         BenchmarkLogger.end("save_stego");
 
-    // TOTAL EMBED TIME
     // hitung total waktu embed
     final totalTime =
         BenchmarkLogger.end("total_embed");
 
-    // SAVE LAST EMBED RESULT
     // simpan hasil terakhir
     lastEmbedLoadCoverTime = loadCoverTime;
     lastEmbedLsbEmbeddingTime = embeddingTime;
     lastEmbedSaveStegoTime = saveTime;
     lastEmbedTotalTime = totalTime;
 
-    // SAVE EMBED BENCHMARK DATA
     // simpan data untuk median 5 run
     embedPayloadLengths.add(secretData.length);
     embedLoadCoverTimes.add(loadCoverTime);
@@ -211,7 +202,6 @@ class StegoService {
     embedSaveStegoTimes.add(saveTime);
     embedTotalTimes.add(totalTime);
 
-    // PRINT EMBED LOG
     // tampilkan log setiap proses embed
     print("\n=== EMBED BENCHMARK ===");
     print("Run ke              : ${embedTotalTimes.length}");
@@ -222,7 +212,6 @@ class StegoService {
     print("Total embed         : ${totalTime.toStringAsFixed(2)} ms");
     print("========================\n");
 
-    // MEDIAN EMBED 5 RUN
     // tampilkan median setiap 5 pengujian
     if (embedTotalTimes.length % 5 == 0) {
       print("\n=== MEDIAN EMBED BENCHMARK 5 RUN ===");
@@ -244,7 +233,6 @@ class StegoService {
     return stegoFile;
   }
 
-  // EXTRACT DATA
   // ambil payload dari gambar stego
   Future<Uint8List> extractData({
     required File imageFile,
@@ -299,7 +287,6 @@ class StegoService {
       }
     }
 
-    // CONVERT BIT TO BYTE
     // ubah kumpulan bit menjadi byte
     List<int> bytesData = [];
 
@@ -343,7 +330,6 @@ class StegoService {
     extractLsbExtractionTimes.add(extractionTime);
     extractTotalTimes.add(totalExtract);
 
-    // PRINT DECODE LOG
     // tampilkan log setiap proses decode
     print("\n=== DECODE BENCHMARK ===");
     print("Run ke              : ${extractTotalTimes.length}");
@@ -353,7 +339,6 @@ class StegoService {
     print("Status              : SUCCESS");
     print("========================\n");
 
-    // MEDIAN DECODE 5 RUN
     // tampilkan median setiap 5 pengujian
     if (extractTotalTimes.length % 5 == 0) {
       print("\n=== MEDIAN DECODE BENCHMARK 5 RUN ===");
@@ -372,7 +357,6 @@ class StegoService {
     return Uint8List.fromList(bytesData);
   }
 
-  // MEDIAN INT
   // hitung median data integer
   double _medianInt(
     List<int> values,
@@ -393,7 +377,6 @@ class StegoService {
     }
   }
 
-  // MEDIAN DOUBLE
   // hitung median data desimal
   double _medianDouble(
     List<double> values,
