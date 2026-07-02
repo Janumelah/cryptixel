@@ -10,7 +10,7 @@ const String defaultMessage = 'This is the word of a butterfly';
 const String defaultKey = 'Testing';
 
 // MAIN PROGRAM
-// mode terminal: encode atau decode
+// mode terminal encode atau decode
 void main(List<String> args) async {
   if (args.isEmpty) {
     _printUsage();
@@ -51,7 +51,7 @@ void main(List<String> args) async {
 
 // MODE ENCODE
 // plaintext dan key diambil dari konstanta kode
-// output: payload hex untuk mode decode
+// outputnya payload hex untuk mode decode
 Future<void> _runEncode() async {
   _printHeader(
     title: 'MODE ENCODE',
@@ -64,8 +64,7 @@ Future<void> _runEncode() async {
   final keyString = defaultKey;
   final keyBytes = _keyStringTo32Bytes(keyString);
 
-  // nonce dibuat dinamis satu kali,
-  // lalu dipakai bersama oleh library dan manual
+  // nonce dibuat dinamis satu kali lalu dipakai bersama oleh library dan manual
   final nonce = _generateNonce();
 
   final plainTextBytes = Uint8List.fromList(
@@ -140,7 +139,7 @@ Future<void> _runEncode() async {
 
 // MODE DECODE
 // payload hex dan key wajib diketik lewat terminal
-// jika key salah, plaintext tidak ditampilkan
+// jika key salah plaintext tidak ditampilkan
 Future<void> _runDecode({
   required String payloadHex,
   required String keyString,
@@ -219,7 +218,7 @@ Future<void> _runDecode({
 }
 
 // ENCRYPT HELPER
-// fungsi pembantu untuk enkripsi library dan manual
+// fungsi pembantu enkripsi library dan manual
 Future<BenchmarkResult<PayloadData>> _encryptLibrary({
   required CryptoTestService cryptoTestService,
   required String message,
@@ -461,7 +460,7 @@ bool _listEqual(List<int> a, List<int> b) {
 }
 
 // NONCE DINAMIS
-// nonce dibuat random sekali saat encode, lalu dipakai bersama oleh library dan manual
+// nonce dibuat random sekali saat encode lalu dipakai bersama oleh library dan manual
 Uint8List _generateNonce() {
   final random = Random.secure();
 
